@@ -4,8 +4,7 @@ import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 
-const Add = () => {
-  const url = "http://localhost:4000";
+const Add = ({url}) => {
 
   const [image, setImage] = useState(false);
   const [data, setData] = useState({
@@ -38,9 +37,9 @@ const Add = () => {
         category: "Salad",
       });
       setImage(false);
-      toast.success(response.data.message)
+      toast.success(response.data.message);
     } else {
-      toast.error(response.data.message)
+      toast.error(response.data.message);
     }
   };
 
@@ -105,7 +104,7 @@ const Add = () => {
               value={data.price}
               type="number"
               name="price"
-              placeholder="$20"
+              placeholder="₹20"
             />
           </div>
         </div>

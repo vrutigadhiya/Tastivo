@@ -2,13 +2,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 4%;
-}
-
-.navbar .logo{
-  width: max(10%,80px);
+  padding: 10px 4%;
 }
 
 .navbar .profile{
-  width: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.admin-panel {
+  margin-top: -15px;
+  margin-left: -70px;
+  font-size: 20px;
+  color: #444;
 }

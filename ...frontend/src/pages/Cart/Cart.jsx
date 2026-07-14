@@ -4,7 +4,8 @@ import { StoreContext } from "../../Context/StoreContext";
 import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
-  const { cartItem, food_list, removeFromCart,  getTotalCartAmount } = useContext(StoreContext);
+  const { cartItem, food_list, removeFromCart, getTotalCartAmount, url } =
+    useContext(StoreContext);
 
   const navigate = useNavigate();
 
@@ -28,15 +29,12 @@ const Cart = () => {
             return (
               <div key={item._id}>
                 <div className="cart-items-title cart-items-item">
-                  <img src={item.image} alt={item.name} />
+                  <img src={url+"/images/"+item.image} alt={item.name} />
                   <p>{item.name}</p>
-                  <p>${item.price}</p>
+                  <p>₹{item.price}</p>
                   <p>{cartItem[item._id]}</p>
-                  <p>${item.price * cartItem[item._id]}</p>
-                  <p
-                    className="cross"
-                    onClick={() => removeFromCart(item._id)}
-                  >
+                  <p>₹{item.price * cartItem[item._id]}</p>
+                  <p className="cross" onClick={() => removeFromCart(item._id)}>
                     X
                   </p>
                 </div>
@@ -54,20 +52,24 @@ const Cart = () => {
           <div>
             <div className="cart-total-details">
               <p>Subtotal</p>
-              <p>${getTotalCartAmount()}</p>
+              <p>₹{getTotalCartAmount()}</p>
             </div>
             <hr />
             <div className="cart-total-details">
               <p>Delivery Fee</p>
-              <p>${getTotalCartAmount()===0?0:2}</p>
+              <p>₹{getTotalCartAmount() === 0 ? 0 : 60}</p>
             </div>
             <hr />
             <div className="cart-total-details">
               <p>Total</p>
-              <p>${getTotalCartAmount()===0 ? 0 : getTotalCartAmount() + 2}</p>
+              <p>
+                ₹{getTotalCartAmount() === 0 ? 0 : getTotalCartAmount() + 60}
+              </p>
             </div>
           </div>
-          <button onClick={()=>navigate('/order')}>PROCEED TO CHECKOUT</button>
+          <button onClick={() => navigate("/order")}>
+            PROCEED TO CHECKOUT
+          </button>
         </div>
         <div className="cart-promocode">
           <div>
