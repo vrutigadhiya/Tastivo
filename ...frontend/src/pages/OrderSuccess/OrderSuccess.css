@@ -1,0 +1,65 @@
+.order-success{
+    width:100%;
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#fff8f5;
+}
+
+.success-card{
+    width:500px;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.success-icon{
+    font-size:70px;
+    margin-bottom:15px;
+}
+
+.success-card h1{
+    color:tomato;
+    margin-bottom:15px;
+}
+
+.success-card p{
+    color:#666;
+    margin:10px 0;
+    line-height:28px;
+}
+
+.success-card span{
+    color:tomato;
+    font-weight:bold;
+}
+
+.success-buttons{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.success-buttons button{
+    border:none;
+    outline:none;
+    background:tomato;
+    color:white;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:16px;
+}
+
+.success-buttons button:hover{
+    transform:translateY(-3px);
+}
+
+.secondary{
+    background:#333 !important;
+}
